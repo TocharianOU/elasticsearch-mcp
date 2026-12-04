@@ -1,7 +1,7 @@
 {
   "name": "@tocharianou/elasticsearch-mcp",
   "description": "Elasticsearch MCP Server with full version support (ES 5.x-9.x) and comprehensive API access",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "mcpName": "io.github.TocharianOU/elasticsearch",
   "license": "Apache-2.0",
   "author": "TocharianOU <tocharian139@protonmail.com>",
@@ -70,7 +70,7 @@
     "license-checker": "^25.0.1",
     "shx": "0.4.0",
     "typescript": "5.8.2",
-    "vitest": "^2.1.9"
+    "vitest": "^4.1.12"
   },
   "publishConfig": {
     "access": "public"

@@ -86,13 +86,15 @@ What this means in practice — at the level of principles, not internals:
 
 ## SSL/TLS Connection
 
-To connect to Elasticsearch with a self-signed certificate or in a test environment, you can set the following environment variable:
+If your cluster uses a certificate from a private or self-signed CA (for example the CA that Elasticsearch generates on first start), point `ES_CA_CERT` at that CA certificate:
 
 ```bash
-NODE_TLS_REJECT_UNAUTHORIZED=0
+ES_CA_CERT=/path/to/http_ca.crt
 ```
 
-> ⚠️ This disables Node.js SSL certificate validation. Use only in development or testing environments. For production, always use a trusted CA certificate.
+The connection stays fully verified, on every supported Elasticsearch version.
+
+> ⚠️ `NODE_TLS_REJECT_UNAUTHORIZED=0` turns off certificate validation for every HTTPS connection the process makes, which leaves it open to man-in-the-middle attacks. Use it only for a throwaway local test cluster, never with real data.
 
 ## Installation & Setup
 
@@ -113,7 +115,7 @@ The Elasticsearch MCP Server supports the following configuration options:
 | `ES_USERNAME`                 | Elasticsearch username for basic authentication          | No       |
 | `ES_PASSWORD`                 | Elasticsearch password for basic authentication          | No       |
 | `ES_CA_CERT`                  | Path to custom CA certificate for Elasticsearch SSL/TLS  | No       |
-| `NODE_TLS_REJECT_UNAUTHORIZED`| Set to `0` to disable SSL certificate validation         | No       |
+| `NODE_TLS_REJECT_UNAUTHORIZED`| Set to `0` to disable certificate validation (local testing only; prefer `ES_CA_CERT`) | No |
 
 #### Transport Mode Configuration (NEW in v0.3.0)
 
@@ -199,8 +201,7 @@ The Elasticsearch MCP Server supports the following configuration options:
          "env": {
            "ES_URL": "your-elasticsearch-url",
            "ES_USERNAME": "elastic",
-           "ES_PASSWORD": "your_pass",
-           "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+           "ES_PASSWORD": "your_pass"
          }
        }
      }
@@ -219,8 +220,7 @@ The Elasticsearch MCP Server supports the following configuration options:
          "env": {
            "ES_URL": "your-elasticsearch-url",
            "ES_USERNAME": "elastic",
-           "ES_PASSWORD": "your_pass",
-           "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+           "ES_PASSWORD": "your_pass"
          }
        }
      }

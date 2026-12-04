@@ -70,7 +70,7 @@ for V in "${VERSIONS[@]}"; do
     continue
   fi
 
-  if ES_TEST_URL="http://localhost:$PORT" npx vitest run tests/live-lint.test.ts --reporter=basic; then
+  if ES_TEST_URL="http://localhost:$PORT" npx vitest run tests/live-lint.test.ts --reporter=dot; then
     PASS+=("$V")
   else
     FAIL+=("$V (tests)")
